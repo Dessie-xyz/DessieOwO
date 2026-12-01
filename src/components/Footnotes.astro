@@ -1,0 +1,27 @@
+---
+import { currentScope } from '../lib/footnotes';
+
+// Astro's JSX types omit DPUB-ARIA roles, so spread them in untyped
+const role = (r: string): Record<string, string> => ({ role: r });
+
+const { close = false } = Astro.props;
+const fn = Astro.locals.fn;
+const { id, notes: pending } = close ? fn.stack.pop()! : currentScope(fn);
+const notes = await Promise.all(pending);   // wait for all footnote text
+---
+{notes.length > 0 && (
+  <section {...role('doc-endnotes')} class="footnotes" aria-labelledby={`fn-title-${id}`}>
+    <h2 id={`fn-title-${id}`}>Footnotes</h2>
+    <ol>
+      {notes.map((html, i) => (
+        <li {...role('doc-endnote')} id={`fn-${id}-${i + 1}`}>
+          <span set:html={html} />{' '}
+          <a {...role('doc-backlink')} class="fn-back" href={`#fnref-${id}-${i + 1}`}>
+            <span aria-hidden="true">↩</span>
+            <span class="sr-only">Back to reference {i + 1}</span>
+          </a>
+        </li>
+      ))}
+    </ol>
+  </section>
+)}

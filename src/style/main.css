@@ -22,13 +22,14 @@
     --main-bg-color: #121314;
     --sidebar-bg-color: #1a1b1c;
     --secondary-bg-color: #D088D7;
-    --separator-color: #2a2b2c;
+    --separator-color: #767676;
     --main-text-color: aliceblue;
     --secondary-text-color: #050505;
     --link-text-color: #99C1F1;
     --link-visited-color: #E3B9E9;
     --notice-color: #42110b;
     --notice-text-color: var(--main-text-color);
+    color-scheme:dark;
 }
 
 /*Text elements styling*/
@@ -83,12 +84,15 @@ sup {
 
 a {
     color: var(--link-text-color);
+    text-decoration: underline;
+    text-decoration-thickness: .08em;
+
 
     &:visited {
         color: var(--link-visited-color);
     }
     &:hover {
-        font-weight: bold;
+        text-decoration-thickness: 0.2em;
     }
 }
 
@@ -185,3 +189,43 @@ main:has(.fullPageWarning[open]) > :not(.fullPageWarning) {
         padding: 0.5rem;
     }
 }
+
+/* Footnote stuff*/
+.sr-only { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+
+.fn-btn {
+  all: unset; cursor: pointer;
+  color: var(--link-text-color); 
+  text-decoration: underline;
+  text-decoration-thickness: 0.083em;
+  padding: 0 .2em;
+  &:hover {
+    text-decoration-thickness: 0.2em;
+    color: var(--link-text-color);
+  }
+}
+.fn-btn:focus-visible { outline: 3px solid var(--main-text-color); outline-offset: 2px; }
+
+.fn-pop {
+  max-width: min(24rem, calc(100vw - 2rem));
+  padding: .75rem 1rem;
+  background: var(--sidebar-bg-color);
+  color: var(--text-color);
+  border: 2px solid var(--seperator-color);
+  border-radius: .4rem;
+  font: inherit; font-size: 1rem; line-height: 1.5; text-align: left;
+}
+.fn-jump { display: block; margin-top: .5rem; min-height: 44px; line-height: 44px; }
+
+@supports (position-area: top) {
+  .fn-pop {
+    inset: auto; margin: 0 0 .5rem;
+    position-area: top;
+    justify-self: anchor-center;
+    position-try-fallbacks: flip-block; 
+  }
+}
+
+.footnotes li:target { outline: 3px solid var(--link-text-color); outline-offset: .25rem; }
+.footnotes li { scroll-margin-block: 2rem; }
+.fn-back { display: inline-block; min-width: 44px; min-height: 44px; }

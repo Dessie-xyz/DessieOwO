@@ -1,0 +1,19 @@
+---
+import { currentScope } from '../lib/footnotes';
+
+const scope = currentScope(Astro.locals.fn);
+const pending = Astro.slots.render('default');   // not awaited yet
+const n = scope.notes.push(pending);             // number reserved synchronously
+const html = await pending;
+const key = `${scope.id}-${n}`;
+---
+<span class="fn">
+  <button type="button" class="fn-btn" id={`fnref-${key}`}
+          popovertarget={`fnpop-${key}`} style={`anchor-name:--fn-${key}`}>
+    <sup><span class="sr-only">Footnote </span>{n}</sup>
+  </button>
+  <span popover id={`fnpop-${key}`} class="fn-pop" style={`position-anchor:--fn-${key}`}>
+    <span set:html={html} />
+    <a class="fn-jump" href={`#fn-${key}`}>Go to footnote {n} in list<span aria-hidden="true"> ↓</span></a>
+  </span>
+</span>

@@ -1,0 +1,10 @@
+---
+import Footnotes from './Footnotes.astro';
+import { openScope } from '../lib/footnotes';
+
+openScope(Astro.locals.fn);   // runs before the slot renders
+---
+<article {...Astro.props}>
+    <slot />
+    <Footnotes close />          <!-- reads and pops this article's scope -->
+</article>
