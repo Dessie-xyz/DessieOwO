@@ -1,5 +1,7 @@
 ---
 import Basic from "../../../layouts/Basic.astro";
+import Footnote from "../../../components/Footnote.astro";
+import Article from "../../../components/Article.astro";
 ---
 <Basic title="Project Proposal: Improvements to the Hanes Theater Facilities and Operations" description="This proposal aims to address the current issues in the state of the theater program at Chapel Hill High School (CHHS) via renovation of the theater facilities and modifications to the staffing and procedures of the theater program.">
     <style>
@@ -15,7 +17,7 @@ import Basic from "../../../layouts/Basic.astro";
             text-align:center;
         }
     </style>
-    <article>
+    <Article>
         <div class="warning">
             <h1>Content Warnings</h1>
             <span>The following article contains:</span>
@@ -30,7 +32,7 @@ import Basic from "../../../layouts/Basic.astro";
         <p>This proposal aims to address the current issues in the state of the theater program at Chapel Hill High School (CHHS) via renovation of the theater facilities and modifications to the staffing and procedures of the theater program. Current theater facilities would be replaced with a partially submerged 93ft tall beetroot. In addition to serving as a replacement for theater, many other courses will be able to use the beetroot for instructional purposes including biology, physical education, civics, and psychology. Staffing changes focus primarily on maintaining the beetroot.</p>
         <h2 id="specifications">Specifications</h2>
         <h3 id="structure">§A Structure</h3>
-        <p>The facility shall consist of one (1) 200ft x 200ft plot containing a beetroot with height<sup id="footnote-1-source"><a href="#footnote-1">1</a></sup> of 93ft and a peak radius of 27.5ft with 3/4ths of its total height submerged. The Beetroot shall contain an above-average amount<sup id="footnote-2-source"><a href="#footnote-2">2</a></sup> of water by volume. Surrounding the plot, a barbed-wire topped wire fence no thinner than a gauge of 7 and no less than 8ft in height. This fence shall not significantly obscure the view of the beetroot. The beetroot will be named Sir Roberta Simmons, but in practice will be almost exclusively referred to as Rob<sup id="footnote-3-source"><a href="#footnote-3">3</a></sup>.</p>
+        <p>The facility shall consist of one (1) 200ft x 200ft plot containing a beetroot with height<Footnote>Not including the stem</Footnote> of 93ft and a peak radius of 27.5ft with 3/4ths of its total height submerged. The Beetroot shall contain an above-average amount<Footnote>One (1) standard deviation above median beetroot water-per-volume content</Footnote> of water by volume. Surrounding the plot, a barbed-wire topped wire fence no thinner than a gauge of 7 and no less than 8ft in height. This fence shall not significantly obscure the view of the beetroot. The beetroot will be named Sir Roberta Simmons, but in practice will be almost exclusively referred to as Rob<Footnote>Against the wishes of this proposal</Footnote>.</p>
         <h3 id="staff">§B Staff</h3>
         <p>Maintaining the structure will require:</p>
         <ul>
@@ -60,11 +62,7 @@ import Basic from "../../../layouts/Basic.astro";
         <h2 id="conflicts-of-interest">Conflicts of Interest</h2>
         <p>The authors of this proposal have no conflicts of interest to disclose.</p>
         <hr>
-        <h2 id="footnotes">Footnotes</h2>
-        <p id="footnote-1"><a href="#footnote-1-source">[1].</a> Not including stem</p>
-        <p id="footnote-2"><a href="#footnote-2-source">[2].</a> One (1) standard deviation above median beetroot water-per-volume content</p>
-        <p id="footnote-3"><a href="#footnote-3-source">[3].</a> Against the wishes of this proposal</p>
-    </article>
+    </Article>
     <hr>
     <a href="../">Hub</a><br>
     <a href="cult-siege">Next</a>
