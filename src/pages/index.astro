@@ -51,7 +51,7 @@ const posts = (await getCollection('blog')).sort(
 <Basic title="Home" canonical={new URL("https://www.dessieowo.com")}>
 	<h1 class="mainHeader">DessieOwO</h1>
 	<h2 class="mainSubheader">The silliest little calcypup!</h2>
-	<a href="/about" class="post-card" style="text-align:center; margin:auto;">About Me!</a>
+	<a href="/about" class="post-card" style="text-align:center; margin:auto;"><h3>About Me!</h3></a>
 	<section>
 		<h2>Side Projects</h2>
 		<div class="linkboxList">
@@ -59,9 +59,18 @@ const posts = (await getCollection('blog')).sort(
 				<h3>Desmos</h3>
 				<p>My miscellaneous creations in Desmos</p>
 			</a>
-			<a href="https://www.dessieowo.com/tree/writings">
+			<a href="/tree/writings">
 				<h3>Writings</h3>
 				<p>Little things I write when I am bored</p>
+			</a>
+		</div>
+	</section>
+	<section>
+		<h2>Public Works-in-Progress</h2>
+		<div class="linkboxList">
+			<a href="/applet/sentence-game">
+				<h3>Sentence Game</h3>
+				<p>An improve game using randomly generated sentences.</p>
 			</a>
 		</div>
 	</section>
