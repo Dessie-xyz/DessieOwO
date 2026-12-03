@@ -19,5 +19,8 @@
     {"slug":"wikipedia", "rUrl":"https://en.wikipedia.org/wiki/User:DessieOwO"},
     {"slug":"itch", "rUrl":"https://dessieowo.itch.io/"},
     {"slug":"itchio", "rUrl":"https://dessieowo.itch.io/"},
-    {"slug":"backrooms", "rUrl":"https://www.youtube.com/watch?v=W7AFiPJvoN8"}
+	 {"slug":"source-repo", "rUrl":"https://github.com/Dessie-xyz/DessieOwO"},
+	 {"slug":"88x31-lyra", "rUrl":"https://lyra.horse/"},
+	 {"slug":"88x31-lain","rUrl":"https://lain.ovh/"},
+	 {"slug":"source-repo-issue", "rUrl":"https://github.com/Dessie-xyz/DessieOwO/issues/new"}
 ]

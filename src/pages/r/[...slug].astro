@@ -1,6 +1,7 @@
 ---
 export const prerender = true;
 import { getCollection } from 'astro:content';
+import Basic from "../../layouts/Basic.astro";
 
 export async function getStaticPaths() {
   const redirects = await getCollection('redirects');
@@ -11,5 +12,9 @@ export async function getStaticPaths() {
 }
 
 const { url } = Astro.props;
-return Astro.redirect(url, 301);
 ---
+<Basic title="Redirect Warning" description="This page redirects to an external website.">
+	<h1>Heads up!</h1>
+	<p>The previous page is redirecting you to an external website. DessieOwO is not responsible for the content of external resources. Make sure you are on a trustworthy site before entering sensitive information.</p>
+	<a href={url} rel="noreferrer" target="_self">Yes, I want to proceed to <b>{url}</b></a>
+</Basic>
