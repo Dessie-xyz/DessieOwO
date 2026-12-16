@@ -15,10 +15,10 @@
 		"cf-typegen": "wrangler types"
 	},
 	"dependencies": {
-		"@astrojs/check": "^0.9.10",
-		"@astrojs/cloudflare": "^13.1.1",
-		"@astrojs/mdx": "^5.0.0",
-		"@astrojs/sitemap": "^3.7.4",
+		"@astrojs/check": "^0.9.12",
+		"@astrojs/cloudflare": "^15.0.0",
+		"@astrojs/mdx": "^8.2.0",
+		"@astrojs/sitemap": "^3.7.8",
 		"astro": "^7.5.2",
 		"typescript": "^6.0.3"
 	},
