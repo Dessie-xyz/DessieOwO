@@ -19,7 +19,7 @@
     "@astrojs/cloudflare": "^15.0.0",
     "@astrojs/mdx": "^8.2.0",
     "@astrojs/sitemap": "^3.7.8",
-    "astro": "^7.5.2",
+    "astro": "^7.5.3",
     "typescript": "^6.0.3"
   },
   "devDependencies": {
